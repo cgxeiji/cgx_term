@@ -591,6 +591,8 @@ class term_t {
                     if (m_line_index > 0) {
                         memcpy(m_line.data(), line, m_line_index + 1);
                         m_print(line);
+                        m_line_last_printed_index = m_line_index;
+                        m_is_buffer_changed = false;
                     }
                     continue;
                 }
@@ -614,6 +616,8 @@ class term_t {
                     if (m_line_index > 0) {
                         memcpy(m_line.data(), line, m_line_index + 1);
                         m_print(line);
+                        m_line_last_printed_index = m_line_index;
+                        m_is_buffer_changed = false;
                     }
                     continue;
                 }
@@ -680,7 +684,6 @@ class term_t {
         m_line_last_printed_index = 0;
         m_is_buffer_changed = false;
         m_line.fill('\0');
-        m_is_line_valid = false;
         m_is_line_valid = false;
         if (prompt) {
             m_print("\n\e[2K> ");
