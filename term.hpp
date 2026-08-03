@@ -677,7 +677,10 @@ class term_t {
 
     void reset_line(bool prompt = true) {
         m_line_index = 0;
+        m_line_last_printed_index = 0;
+        m_is_buffer_changed = false;
         m_line.fill('\0');
+        m_is_line_valid = false;
         m_is_line_valid = false;
         if (prompt) {
             m_print("\n\e[2K> ");
