@@ -1,7 +1,5 @@
 #include "app.hpp"
 
-#include "../../../scheduler/scheduler.hpp"
-
 namespace cgx::term::apps {
 
 cmd_t help = {
